@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Çember">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Çember</title>
+</head>
+<body>
+
+<div id="loading" class="screen center"><img src="icon-192.png" class="pulse" alt=""></div>
+
+<section id="auth" class="screen center hidden">
+  <div class="card">
+    <img src="icon-192.png" class="brand" alt="">
+    <h1>Çember</h1>
+    <p class="muted">Sadece çemberdekiler konuşur.</p>
+    <div class="tabs">
+      <button type="button" id="tabLogin" class="active">Giriş</button>
+      <button type="button" id="tabRegister">Kayıt ol</button>
+    </div>
+    <form id="authForm">
+      <input id="nameInput" type="text" placeholder="Adın" maxlength="30" class="hidden" autocomplete="nickname">
+      <input id="emailInput" type="email" placeholder="E-posta" required autocomplete="email">
+      <input id="passInput" type="password" placeholder="Şifre (en az 6 karakter)" required minlength="6" autocomplete="current-password">
+      <button type="submit" id="authBtn" class="primary">Giriş yap</button>
+      <p id="authError" class="error"></p>
+    </form>
+  </div>
+</section>
+
+<section id="pending" class="screen center hidden">
+  <div class="card">
+    <h2>Onay bekleniyor</h2>
+    <p class="muted">Hesabın açıldı ama henüz çembere eklenmedin. Aşağıdaki kodu grubun yöneticisine gönder, seni ekleyince içeri girebilirsin.</p>
+    <code id="uidBox"></code>
+    <button type="button" id="copyUid" class="primary">Kodu kopyala</button>
+    <button type="button" id="recheck">Tekrar kontrol et</button>
+    <button type="button" id="logout1" class="link">Çıkış yap</button>
+  </div>
+</section>
+
+<section id="chat" class="screen hidden">
+  <header>
+    <img src="icon-192.png" class="avatar" alt="">
+    <div class="head-text">
+      <div class="title">Çember</div>
+      <div id="subtitle" class="muted small"></div>
+    </div>
+    <button type="button" id="notifBtn" class="icon" title="Bildirimleri aç">🔔</button>
+    <button type="button" id="logout2" class="icon" title="Çıkış yap">⏻</button>
+  </header>
+  <main id="messages"><div class="empty muted">Henüz mesaj yok. İlk mesajı sen at!</div></main>
+  <form id="sendForm">
+    <textarea id="msgInput" rows="1" placeholder="Mesaj yaz..." maxlength="4000"></textarea>
+    <button type="submit" id="sendBtn" aria-label="Gönder">➤</button>
+  </form>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
